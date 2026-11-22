@@ -44,10 +44,10 @@ script:
             ESP_LOGI("script", "Hiding the 4th room since num_rooms is set to %s", num_rooms_str.c_str());
 
             // hide the 4th room in all tabs
-            lv_obj_add_flag(id(box_room_status_${room4_id}), LV_OBJ_FLAG_HIDDEN);
-            lv_obj_add_flag(id(box_room_heating_status_${room4_id}), LV_OBJ_FLAG_HIDDEN);
-            lv_obj_add_flag(id(lbl_target_temp_heating_${room4_id}), LV_OBJ_FLAG_HIDDEN);
-            lv_obj_add_flag(id(cover_box_container_${room4_id}), LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(id(box_room_status_${room4_id}), true);
+            lv_obj_set_hidden(id(box_room_heating_status_${room4_id}), true);
+            lv_obj_set_hidden(id(lbl_target_temp_heating_${room4_id}), true);
+            lv_obj_set_hidden(id(cover_box_container_${room4_id}), true);
           }
 
   - id: hide_unwanted_tabs
@@ -89,31 +89,31 @@ script:
           // because that would interfere with the indexing of the tabs
           if (tab_rooms_enabled_str == "0") {
             ESP_LOGI("script", "Hiding the 'Rooms' tab since tab_rooms_enabled is set to %s", tab_rooms_enabled_str.c_str());
-            lv_obj_add_flag(button_tab_rooms, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(button_tab_rooms, true);
           }
           if (tab_ac_enabled_str == "0") {
             ESP_LOGI("script", "Hiding the 'AC' tab since tab_ac_enabled is set to %s", tab_ac_enabled_str.c_str());
-            lv_obj_add_flag(button_tab_ac, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(button_tab_ac, true);
           }
           if (tab_heating_set_temp_enabled_str == "0") {
             ESP_LOGI("script", "Hiding the 'Heating Set Temp' tab since tab_heating_set_temp_enabled is set to %s", tab_heating_set_temp_enabled_str.c_str());
-            lv_obj_add_flag(button_tab_heating_set_temp, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(button_tab_heating_set_temp, true);
           }
           if (tab_heating_details_enabled_str == "0") {
             ESP_LOGI("script", "Hiding the 'Heating Details' tab since tab_heating_details_enabled is set to %s", tab_heating_details_enabled_str.c_str());
-            lv_obj_add_flag(button_tab_heating_details, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(button_tab_heating_details, true);
           }
           if (tab_cover_enabled_str == "0") {
             ESP_LOGI("script", "Hiding the 'Cover' tab since tab_cover_enabled is set to %s", tab_cover_enabled_str.c_str());
-            lv_obj_add_flag(button_tab_covers, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(button_tab_covers, true);
           }
           if (tab_scenes_enabled_str == "0") {
             ESP_LOGI("script", "Hiding the 'Scenes' tab since tab_scenes_enabled is set to %s", tab_scenes_enabled_str.c_str());
-            lv_obj_add_flag(button_tab_scenes, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(button_tab_scenes, true);
           }
           if (tab_info_enabled_str == "0") {
             ESP_LOGI("script", "Hiding the 'Info' tab since tab_info_enabled is set to %s", tab_info_enabled_str.c_str());
-            lv_obj_add_flag(button_tab_info, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(button_tab_info, true);
           }
 
   - id: hide_unwanted_scenes
@@ -122,42 +122,42 @@ script:
           std::string scene1_entity_id = "${scene1_entity_id}";
           if (scene1_entity_id.empty()) {
             ESP_LOGI("script", "Hiding scene1 button because scene1_entity_id is empty");
-            lv_obj_add_flag(id(btn_scene1), LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(id(btn_scene1), true);
           }
           std::string scene2_entity_id = "${scene2_entity_id}";
           if (scene2_entity_id.empty()) {
             ESP_LOGI("script", "Hiding scene2 button because scene2_entity_id is empty");
-            lv_obj_add_flag(id(btn_scene2), LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(id(btn_scene2), true);
           }
           std::string scene3_entity_id = "${scene3_entity_id}";
           if (scene3_entity_id.empty()) {
             ESP_LOGI("script", "Hiding scene3 button because scene3_entity_id is empty");
-            lv_obj_add_flag(id(btn_scene3), LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(id(btn_scene3), true);
           }
           std::string scene4_entity_id = "${scene4_entity_id}";
           if (scene4_entity_id.empty()) {
             ESP_LOGI("script", "Hiding scene4 button because scene4_entity_id is empty");
-            lv_obj_add_flag(id(btn_scene4), LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(id(btn_scene4), true);
           }
           std::string scene5_entity_id = "${scene5_entity_id}";
           if (scene5_entity_id.empty()) {
             ESP_LOGI("script", "Hiding scene5 button because scene5_entity_id is empty");
-            lv_obj_add_flag(id(btn_scene5), LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(id(btn_scene5), true);
           }
           std::string scene6_entity_id = "${scene6_entity_id}";
           if (scene6_entity_id.empty()) {
             ESP_LOGI("script", "Hiding scene6 button because scene6_entity_id is empty");
-            lv_obj_add_flag(id(btn_scene6), LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(id(btn_scene6), true);
           }
           std::string scene7_entity_id = "${scene7_entity_id}";
           if (scene7_entity_id.empty()) {
             ESP_LOGI("script", "Hiding scene7 button because scene7_entity_id is empty");
-            lv_obj_add_flag(id(btn_scene7), LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(id(btn_scene7), true);
           }
           std::string scene8_entity_id = "${scene8_entity_id}";
           if (scene8_entity_id.empty()) {
             ESP_LOGI("script", "Hiding scene8 button because scene8_entity_id is empty");
-            lv_obj_add_flag(id(btn_scene8), LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(id(btn_scene8), true);
           }
 
   - id: sync_all_window_contact_ui
