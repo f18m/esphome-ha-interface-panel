@@ -15,6 +15,13 @@ substitutions:
   # --------------------------------------------------------------------------
 
   target_platform: "sdl"
+
+  # --------------------------------------------------------------------------
+  # Time and Timezone
+  # --------------------------------------------------------------------------
+
+  # the timezone is used to show the correct local time on the top-right corner
+  timezone: "Europe/Rome"
   
   # --------------------------------------------------------------------------
   # Secrets
@@ -166,7 +173,6 @@ substitutions:
   scene8_entity_id: "" # leave empty to hide the whole button
   scene8_name: "Scene 8"
   scene8_icon: "\U000F05A8"
-
 
   # --------------------------------------------------------------------------
   # Everything below this line is not really meant to be overridden by the user, but you can if you want to

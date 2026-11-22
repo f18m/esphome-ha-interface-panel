@@ -17,6 +17,13 @@ substitutions:
   target_platform: "esp32"
 
   # --------------------------------------------------------------------------
+  # Time and Timezone
+  # --------------------------------------------------------------------------
+
+  # the timezone is used to show the correct local time on the top-right corner
+  timezone: "Europe/Rome"
+
+  # --------------------------------------------------------------------------
   # Secrets
   # --------------------------------------------------------------------------
 
@@ -204,12 +211,6 @@ substitutions:
   # install. If you plan to install this vertically, just remove the following
   # line and the "transform" block in the "touchscreen" section below in this file.
   display_rotation: '90'
-
-  # --------------------------------------------------------------------------
-  # Time and Timezone
-  # --------------------------------------------------------------------------
-  timezone: "Europe/Rome"
-
 
 # ESPHome configuration specific to REAL DEVICE (not SDL)
 
