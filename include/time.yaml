@@ -4,6 +4,7 @@
 time:
   - platform: homeassistant
     id: system_time
+    timezone: ${timezone}
     on_time_sync:
       - script.execute: time_update
       
