@@ -10,9 +10,9 @@ This repository contains an ESPHome-based Home Assistant interface panel for the
 
 ## Validate Changes
 
-- Run `make test-validate` to validate configuration changes. This command can take several seconds and minutes to execute. It should print several lines ending with "Configuration is valid!" when the config changes are valid.
+- Run `just test-validate` to validate configuration changes. This command can take several seconds and minutes to execute. It should print several lines ending with "Configuration is valid!" when the config changes are valid.
 - Run `esphome config example-instance.yaml` when changing package inputs or installation-facing behavior, because CI builds that file in [build.yaml](./.github/workflows/build.yaml).
-- Use `make flash-main` or `make upload-main` only for actual device deployment. The default target assumes OTA; set `LOCALLY_ATTACHED=1` for USB flashing.
+- Use `just flash-main` or `just upload-main` only for actual device deployment. Set `TARGET_DEVICE=IP` for OTA or `LOCALLY_ATTACHED=1` for USB flashing.
 
 ## Repo Map
 

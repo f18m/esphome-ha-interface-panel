@@ -107,13 +107,11 @@ to allow the device to talk to your Wifi network and your HomeAssistant instance
 `encryption_key`, `wifi_ssid`, etc.
 
 3. If this is the first time you're flashing the board (brand new device),
-connect the board via USB to the local computer and
-update the `Makefile` to point to the right USB-TTY device, e.g. `/dev/ttyACM0`.
-If you're just updating the firmware, then you can do OTA update, just make sure
-that the IP in the `Makefile` is correct.
+connect the board via USB to the local computer. USB flashing uses `/dev/ttyACM0`.
+For OTA updates, provide the device IP address to the command.
 
-4. Run `make flash-main` to do an update over the air (OTA). 
-Run `make flash-main LOCALLY_ATTACHED=1` to do an update via an USB cable.
+4. Run `TARGET_DEVICE=192.0.2.10 just flash-main` to do an update over the air (OTA).
+Run `LOCALLY_ATTACHED=1 just flash-main` to do an update via a USB cable.
 
 
 ## Installation within the electrical/wall box
@@ -142,7 +140,7 @@ Editing the LVGL configuration via YAMLs is a pain but after a while you will ge
 The most useful command to develop changes to the UI is:
 
 ```sh
-make test-local
+just test-local
 ```
 
 that will use the SDL backend of ESPhome to render locally on your Linux workstation.
